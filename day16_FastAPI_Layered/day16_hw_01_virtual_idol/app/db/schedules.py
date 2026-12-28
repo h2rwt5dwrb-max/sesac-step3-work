@@ -18,3 +18,10 @@ def create(connection: sqlite3.Connection, idol_number: int, title: str, starts_
             (idol_number, title, title, starts_at),
         )
     return cursor.lastrowid
+
+
+def upcoming(connection: sqlite3.Connection, idol_number: int, now: str):
+    return connection.execute(
+        "SELECT title, kind, starts_at FROM schedules WHERE idol_number = ? AND starts_at || ':00' >= ? ORDER BY starts_at",
+        (idol_number, now),
+    ).fetchall()

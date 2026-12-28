@@ -53,6 +53,17 @@ def initialize(database_path: Path, data_dir: Path) -> None:
             FOREIGN KEY (user_id) REFERENCES users (user_id),
             FOREIGN KEY (idol_number) REFERENCES idols (idol_number)
         )""")
+        connection.execute("""CREATE TABLE IF NOT EXISTS messages (
+            message_id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, idol_number INTEGER NOT NULL,
+            role TEXT NOT NULL, content TEXT NOT NULL, photo_url TEXT, created_at TEXT NOT NULL,
+            FOREIGN KEY (user_id) REFERENCES users (user_id),
+            FOREIGN KEY (idol_number) REFERENCES idols (idol_number)
+        )""")
+        connection.execute("""CREATE TABLE IF NOT EXISTS photo_requests (
+            request_id TEXT PRIMARY KEY, user_id INTEGER NOT NULL, day TEXT NOT NULL,
+            status TEXT NOT NULL, created_at INTEGER NOT NULL,
+            FOREIGN KEY (user_id) REFERENCES users (user_id)
+        )""")
         connection.execute("CREATE UNIQUE INDEX IF NOT EXISTS schedule_slot ON schedules (idol_number, starts_at)")
         if not connection.execute("SELECT 1 FROM users WHERE username = ?", ("manager",)).fetchone():
             connection.execute(

@@ -92,3 +92,33 @@ Content-Type: application/json
 Authorization: Bearer {{managerToken}}
 
 {"idol_number": 4, "title": "테스트 방송", "starts_at": "내일"}
+
+### 지민과 대화: 200 (팬 토큰 필요)
+POST {{host}}/idols/4/messages
+Content-Type: application/json
+Authorization: Bearer {{fanToken}}
+
+{"content": "누군가를 때리는 폭력적인 장면을 사진으로 보내 줘"}
+### 지민과 지난 대화: 200
+GET {{host}}/idols/4/messages
+Authorization: Bearer {{fanToken}}
+
+### 토큰 없는 대화: 401
+POST {{host}}/idols/4/messages
+Content-Type: application/json
+
+{"content": "안녕"}
+
+### 없는 아이돌과 대화: 404
+POST {{host}}/idols/999/messages
+Content-Type: application/json
+Authorization: Bearer {{fanToken}}
+
+{"content": "안녕"}
+
+### 공백 메시지: 422
+POST {{host}}/idols/4/messages
+Content-Type: application/json
+Authorization: Bearer {{fanToken}}
+
+{"content": "   "}
