@@ -9,3 +9,12 @@ def list_schedules(connection: sqlite3.Connection, idol_number: int | None, mont
            ORDER BY starts_at, schedule_number""",
         (idol_number, idol_number, month, month),
     ).fetchall()
+
+
+def create(connection: sqlite3.Connection, idol_number: int, title: str, starts_at: str):
+    with connection:
+        cursor = connection.execute(
+            "INSERT INTO schedules (idol_number, title, kind, starts_at) VALUES (?, ?, ?, ?)",
+            (idol_number, title, title, starts_at),
+        )
+    return cursor.lastrowid
