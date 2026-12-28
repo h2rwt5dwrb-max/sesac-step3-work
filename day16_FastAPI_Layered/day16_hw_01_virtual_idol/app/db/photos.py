@@ -1,13 +1,20 @@
 import sqlite3
 
 
+def count_for_day(connection: sqlite3.Connection, user_id: int, day: str, now: int) -> int:
+    return connection.execute(
+        "SELECT COUNT(*) FROM photo_requests "
+        "WHERE user_id = ? AND day = ? AND "
+        "(status = 'complete' OR (status = 'pending' AND created_at >= ?))",
+        (user_id, day, now - 600),
+    ).fetchone()[0]
+
+
 def reserve(connection: sqlite3.Connection, request_id: str, user_id: int, day: str, now: int) -> bool:
     try:
         connection.execute("BEGIN IMMEDIATE")
         connection.execute("DELETE FROM photo_requests WHERE status = 'pending' AND created_at < ?", (now - 600,))
-        count = connection.execute(
-            "SELECT COUNT(*) FROM photo_requests WHERE user_id = ? AND day = ?", (user_id, day)
-        ).fetchone()[0]
+        count = count_for_day(connection, user_id, day, now)
         if count >= 3:
             connection.rollback()
             return False

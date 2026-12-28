@@ -56,10 +56,13 @@ def send_photo(scene: str, runtime: ToolRuntime[ChatContext]) -> str:
             return "이번 요청에서 사진을 이미 만들었습니다."
         if context.photo_error:
             return "사진 생성에 실패했습니다."
+        if context.photo_limit_reached:
+            return "오늘 보낼 수 있는 사진 세 장을 모두 보냈습니다."
         now = datetime.now(KOREA)
         request_id = secrets.token_urlsafe(24)
         with closing(connect(context)) as connection:
             if not photos.reserve(connection, request_id, context.user_id, now.date().isoformat(), int(time.time())):
+                context.photo_limit_reached = True
                 return "오늘 보낼 수 있는 사진 세 장을 모두 보냈습니다."
         try:
             image_name = context.profile["image_url"].removeprefix("/profiles/")

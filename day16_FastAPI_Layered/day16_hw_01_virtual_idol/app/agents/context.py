@@ -15,4 +15,5 @@ class ChatContext:
     now: str
     photo_url: str | None = None
     photo_error: bool = False
+    photo_limit_reached: bool = False
     photo_lock: LockType = field(default_factory=Lock)
