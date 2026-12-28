@@ -64,7 +64,7 @@ Authorization: Bearer 발급된_토큰
 {"content": "다음 라이브 언제야?"}</pre><p><code>content</code>는 빈 문자열이나 공백만으로 보낼 수 없습니다.</p></div><div><h4>응답 예시</h4><pre>{
   "message_id": 102, "reply": "다음 라이브는 1월 20일이야!",
   "photo_url": null, "created_at": "2027-01-10T12:00:00+09:00"
-}</pre><p>사진이 있으면 <code>photo_url</code>에 주소를 넣습니다. 대화와 메모는 토큰으로 확인한 회원과 선택한 아이돌을 기준으로 구분합니다.</p><p>사진 생성 실패 응답 예시: <code>{"detail": "사진 생성에 실패했습니다."}</code></p></div></div><p class="status"><strong>상태 코드:</strong> 200 성공 · 401 토큰이 없거나 유효하지 않음 · 404 없는 아이돌 · 422 번호나 메시지가 올바르지 않음 · 502 사진 생성 실패</p></article>
+}</pre><p>사진이 있으면 <code>photo_url</code>에 주소를 넣습니다. 대화와 메모는 토큰으로 확인한 회원과 선택한 아이돌을 기준으로 구분합니다.</p><p>사진 생성 실패 응답 예시: <code>{"detail": "사진 생성에 실패했습니다."}</code></p><p>사진은 팬마다 하루 최대 세 장까지 보낼 수 있습니다. 생성이 완료된 사진과 현재 생성 중인 요청은 한도에 포함됩니다. 요청 시작 전에 한도 초과를 확인하면 200과 <code>오늘 보낼 수 있는 사진 세 장을 모두 사용했어요. 내일 다시 요청해 주세요.</code> 안내, <code>photo_url: null</code>을 반환하며 에이전트와 사진 도구를 호출하지 않습니다. 동시 요청으로 사진 도구에서 한도 초과를 확인한 경우에도 사진을 만들지 않고 같은 안내를 반환합니다. 사진 요청에 실제 사진이 첨부되지 않으면 답변도 사진을 보냈다고 말하지 않습니다.</p></div></div><p class="status"><strong>상태 코드:</strong> 200 성공 · 한도 초과도 200, <code>photo_url</code>은 <code>null</code> · 401 토큰이 없거나 유효하지 않음 · 404 없는 아이돌 · 422 번호나 메시지가 올바르지 않음 · 502 사진 생성 실패</p></article>
     <article><h3>지난 대화와 사진 보기</h3><div class="endpoint"><span class="method get">GET</span><code>/idols/{idol_number}/messages</code><span>로그인한 회원</span></div><div class="columns"><div><h4>요청</h4><pre>GET /idols/4/messages
 Authorization: Bearer 발급된_토큰</pre></div><div><h4>응답 예시</h4><pre>[
   {"message_id": 101, "role": "user", "content": "안녕!", "photo_url": null, "created_at": "2027-01-10T12:00:00+09:00"},

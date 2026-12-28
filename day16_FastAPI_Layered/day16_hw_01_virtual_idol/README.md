@@ -524,8 +524,8 @@ uv run streamlit run front/app.py    # 화면. http://localhost:8501
 - 예상과 달랐던 요청과 고친 방법:
 
 ### 계층 구조
-- 팬이 보낸 말이 지나는 계층, 파일, 함수:
-- 계층을 나눠 고치기 쉬워진 곳:
+- 팬이 보낸 말이 지나는 계층, 파일, 함수: 팬 화면 `front/fan.py`가 `front/api_client.py`의 `send_message()`로 요청을 보낸다. `app/api/chat.py`의 `send_message()`가 입력과 로그인 회원을 확인해 `app/services/chat.py`의 `send_message()`를 부른다. 서비스는 지난 대화와 사진 한도를 확인하고 에이전트에 답을 요청한다. 에이전트 도구는 `app/agents/tools.py`에 있고, 일정·메모·사진 기록의 SQL은 `app/db/` 안에서 처리한다. 서비스가 저장한 답과 `photo_url`을 API가 돌려주면 팬 화면이 대화와 사진을 표시한다.
+- 계층을 나눠 고치기 쉬워진 곳: 화면 모양은 `front/`, 주소와 입력 검사는 `app/api/`, 대화와 한도 규칙은 `app/services/`, 모델과 도구는 `app/agents/`, SQL은 `app/db/`에서 찾을 수 있다. 예를 들어 한도 규칙을 바꿀 때 화면이나 SQL 문장을 찾아 고치지 않고 서비스와 사진 DB 함수만 보면 된다.
 
 ### 심화에서 한 것
 - 고른 심화:
@@ -536,8 +536,8 @@ uv run streamlit run front/app.py    # 화면. http://localhost:8501
 
 마친 항목은 `[ ]` 안에 알파벳 `v`를 적어 `[v]`로 바꿉니다.
 
-- [ ] 최종 API 명세가 `docs/api-spec.md` 에 있고, `docs/api-spec.html` 과 실제 API 가 이 명세와 같습니다
-- [ ] 1~6단계의 기술적 의사결정과 계층 구조를 내 말로 적었습니다
+- [v] 최종 API 명세가 `docs/api-spec.md` 에 있고, `docs/api-spec.html` 과 실제 API 가 이 명세와 같습니다
+- [v] 1~6단계의 기술적 의사결정과 계층 구조를 내 말로 적었습니다
 - [v] 엔드포인트 함수에 SQL 과 에이전트 코드가 없고, SQL 은 `app/db/` 에만 있습니다
 - [v] 401, 403, 404, 409, 422 가 나오는 요청을 직접 보내고 API 테스트 결과에 적었습니다
 - [v] 내 아이돌의 사진이 `data/profiles/my_idol.png` 에, 팬 페이지와 매니저 페이지 캡처가 `outputs/` 에 있습니다
