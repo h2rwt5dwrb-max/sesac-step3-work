@@ -4,6 +4,7 @@
 
 - 요청과 응답은 JSON입니다. 로그인 필요한 요청에는 `Authorization: Bearer <토큰>` 헤더를 보냅니다. 서버가 토큰으로 회원을 확인하며 매니저 전용 요청은 역할도 확인합니다. 역할은 `fan` 또는 `manager`입니다.
 - 오류 응답 예시는 `{"detail": "설명"}`입니다.
+- 입력 형식 오류의 422 응답은 FastAPI 기본 형식으로, `detail`에 오류 목록이 들어갑니다. 예: `{"detail": [{"type": "int_parsing", "loc": ["path", "idol_number"], "msg": "Input should be a valid integer, unable to parse string as an integer", "input": "abc"}]}`. 오류 내용은 잘못된 입력에 따라 달라집니다.
 - 일정의 `starts_at`은 한국 시간 기준 `YYYY-MM-DDTHH:MM` 형식으로, 기존 일정 데이터처럼 시간대 표기는 생략합니다.
 - 대화와 메모는 회원과 아이돌마다 구분합니다. 본인의 대화와 메모만 조회할 수 있고, 다른 팬의 메모를 지우려 하면 404를 반환합니다.
 - 팬에게 보낸 사진은 추측하기 어려운 이름으로 저장하고 정적 파일 주소로 제공합니다. 주소를 아는 사람은 로그인하지 않아도 사진을 볼 수 있습니다.

@@ -29,7 +29,7 @@
   <nav aria-label="라우터 목록">
     <a href="#idols">아이돌 · 2</a><a href="#schedules">일정 · 1</a><a href="#auth">회원 · 3</a><a href="#chat">대화 · 2</a><a href="#memories">메모 · 2</a><a href="#admin">매니저 · 1</a>
   </nav>
-  <div class="intro"><strong>공통 약속</strong><p>요청과 응답은 JSON입니다. 로그인 필요한 요청에는 <code>Authorization: Bearer &lt;토큰&gt;</code> 헤더를 보냅니다. 서버는 토큰으로 회원을 확인하며, 매니저 전용 요청에는 역할도 확인합니다. 오류 예시는 <code>{"detail": "설명"}</code> 형태입니다.</p><p>일정의 <code>starts_at</code>은 한국 시간 기준 <code>YYYY-MM-DDTHH:MM</code> 형식입니다. 기존 일정 데이터와 같이 시간대 표기는 생략합니다.</p><p>팬에게 보낸 사진은 추측하기 어려운 이름으로 저장하고 정적 파일 주소로 제공합니다. 주소를 아는 사람은 로그인하지 않아도 사진을 볼 수 있으므로, 주소 공유에 주의해야 합니다.</p></div>
+  <div class="intro"><strong>공통 약속</strong><p>요청과 응답은 JSON입니다. 로그인 필요한 요청에는 <code>Authorization: Bearer &lt;토큰&gt;</code> 헤더를 보냅니다. 서버는 토큰으로 회원을 확인하며, 매니저 전용 요청에는 역할도 확인합니다. 오류 예시는 <code>{"detail": "설명"}</code> 형태입니다.</p><p>입력 형식 오류의 422 응답은 FastAPI 기본 형식으로, <code>detail</code>에 오류 목록이 들어갑니다. 예: <code>{"detail": [{"type": "int_parsing", "loc": ["path", "idol_number"], "msg": "Input should be a valid integer, unable to parse string as an integer", "input": "abc"}]}</code>. 오류 내용은 잘못된 입력에 따라 달라집니다.</p><p>일정의 <code>starts_at</code>은 한국 시간 기준 <code>YYYY-MM-DDTHH:MM</code> 형식입니다. 기존 일정 데이터와 같이 시간대 표기는 생략합니다.</p><p>팬에게 보낸 사진은 추측하기 어려운 이름으로 저장하고 정적 파일 주소로 제공합니다. 주소를 아는 사람은 로그인하지 않아도 사진을 볼 수 있으므로, 주소 공유에 주의해야 합니다.</p></div>
 
   <section id="idols"><h2>아이돌 라우터 <code>/idols</code></h2>
     <article><h3>아이돌 목록 보기</h3><div class="endpoint"><span class="method get">GET</span><code>/idols</code><span>누구나</span></div><div class="columns"><div><h4>요청</h4><pre>GET /idols</pre><p>요청 값 없음</p></div><div><h4>응답 예시</h4><pre>[
