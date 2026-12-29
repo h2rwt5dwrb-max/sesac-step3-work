@@ -53,7 +53,7 @@ day17_hw_01_idol_live/
 - [v] Day16의 `app`, `front`, `data`, `docs`, `photos`, `requests.http`, `idol.db` 복사
 - [ ] 필요하면 `start_code`의 시작 파일 복사
 - [ ] 과제 폴더를 열고 Codex 새 대화 시작
-- [ ] 터미널 두 개에서 API와 화면 실행
+- [v] 터미널 두 개에서 API와 화면 실행
 
   ```bash
   uv run uvicorn app.main:app          # API. 자동 문서는 http://127.0.0.1:8000/docs
